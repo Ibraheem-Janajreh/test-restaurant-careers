@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>Single page app</title></head><body>
+<h1>Single page app</h1><p><button id="a">Page A</button> <button id="b">Page B</button> <button id="rm">Remove widget</button> <button id="add">Add widget again</button></p><div id="v">Page A</div>
+<p>This is a test page. Nothing here is real. Please do not enter personal details.</p>
+<script src="https://cdn.harriprep.com/harri-host-embed/loader.js" async></script>
+<harri-host agent-id="hh_tmgsUrFr8a8A6h48bWEVGMldd4P9rphL"></harri-host>
+<script>const v=document.getElementById('v');for(const x of ['a','b'])document.getElementById(x).onclick=()=>{history.pushState({},'','#'+x);v.textContent='Page '+x.toUpperCase()};
+document.getElementById('rm').onclick=()=>document.querySelector('harri-host')?.remove();
+document.getElementById('add').onclick=()=>{const e=document.createElement('harri-host');e.setAttribute('agent-id','hh_tmgsUrFr8a8A6h48bWEVGMldd4P9rphL');document.body.append(e)};
+document.addEventListener('harri-host:error',e=>v.textContent='harri-host:error '+JSON.stringify(e.detail));</script>
+</body></html>
